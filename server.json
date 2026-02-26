@@ -1,0 +1,129 @@
+{
+  "$schema": "https://modelcontextprotocol.io/schemas/server.json",
+  "name": "Indonesia Tax Summary Server",
+  "description": "MCP Server for generating Indonesia tax summary reports for KMG and Fintopia companies. Extracts tax data from Excel files and creates formatted summary spreadsheets.",
+  "version": "1.0.0",
+  "author": {
+    "name": "Kunkun Xie",
+    "email": "your-email@example.com"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/your-username/mcp-indonesia-tax-summary#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/mcp-indonesia-tax-summary.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/mcp-indonesia-tax-summary/issues"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "indonesia",
+    "tax",
+    "tax-summary",
+    "kmg",
+    "fintopia",
+    "excel",
+    "finance",
+    "accounting"
+  ],
+  "packages": [
+    {
+      "type": "npm",
+      "name": "@kunkunxie/mcp-indonesia-tax-summary",
+      "entryPoint": "index.js"
+    }
+  ],
+  "tools": [
+    {
+      "name": "generate_tax_summary",
+      "description": "Generate Indonesia tax summary report for KMG and Fintopia companies. Extracts tax data from multiple Excel files and creates a formatted summary spreadsheet.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileA": {
+            "type": "string",
+            "description": "KMG PPh file path (e.g., 'PPh PT. KMG 2025 Txn Des 2025.xlsx')"
+          },
+          "fileB": {
+            "type": "string",
+            "description": "KMG VAT file path (e.g., 'VAT Overseas Services KMG 2025.xlsx')"
+          },
+          "fileC": {
+            "type": "string",
+            "description": "Fintopia Lender WHT file path (e.g., 'Lender WHT data 2025.12 Upload.xlsx')"
+          },
+          "fileD": {
+            "type": "string",
+            "description": "Fintopia PPh file path (e.g., 'PPh PT. IFT 2025 txn apt Des 2025 (FINAL).xlsx')"
+          },
+          "fileE": {
+            "type": "string",
+            "description": "Fintopia VAT file path (e.g., 'VAT Overseas Services IFT 2025 Per Agt 23 Kode KPP 062 (FINAL).xlsx')"
+          },
+          "output": {
+            "type": "string",
+            "description": "Output file path (default: '税务汇总表_生成.xlsx')"
+          }
+        },
+        "required": ["fileA", "fileB", "fileC", "fileD", "fileE"]
+      }
+    },
+    {
+      "name": "extract_tax_data",
+      "description": "Extract tax data from individual company files without generating summary. Useful for verifying data before generating the final report.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "company": {
+            "type": "string",
+            "enum": ["kmg", "fintopia"],
+            "description": "Company to extract data from"
+          },
+          "pphFile": {
+            "type": "string",
+            "description": "PPh file path"
+          },
+          "vatFile": {
+            "type": "string",
+            "description": "VAT file path (optional)"
+          },
+          "lenderWhtFile": {
+            "type": "string",
+            "description": "Lender WHT file path (only for fintopia)"
+          }
+        },
+        "required": ["company", "pphFile"]
+      }
+    }
+  ],
+  "resources": [
+    {
+      "uri": "tax://kmg/schema",
+      "name": "KMG Tax Data Schema",
+      "description": "Schema for KMG company tax data extraction"
+    },
+    {
+      "uri": "tax://fintopia/schema",
+      "name": "Fintopia Tax Data Schema",
+      "description": "Schema for Fintopia company tax data extraction"
+    }
+  ],
+  "env": {
+    "NODE_VERSION": ">=18.0.0"
+  },
+  "categories": [
+    "finance",
+    "accounting",
+    "tax",
+    "productivity"
+  ],
+  "screenshots": [
+    {
+      "type": "image/png",
+      "url": "https://raw.githubusercontent.com/your-username/mcp-indonesia-tax-summary/main/screenshots/output-example.png",
+      "description": "Example output of tax summary spreadsheet"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "name": "indonesia-tax-summary",
+  "version": "1.0.0",
+  "description": "Generate Indonesia tax summary reports for KMG and Fintopia companies",
+  "type": "mcp-server",
+  "author": {
+    "name": "Kunkun Xie",
+    "email": "your-email@example.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/mcp-indonesia-tax-summary.git"
+  },
+  "mcpServer": {
+    "command": "npx",
+    "args": ["-y", "@kunkunxie/mcp-indonesia-tax-summary"],
+    "env": {}
+  },
+  "contextFiles": [
+    {
+      "path": "GEMINI.md",
+      "description": "Tax summary generation guidelines and usage patterns"
+    }
+  ],
+  "customCommands": [
+    {
+      "name": "tax-summary",
+      "description": "Generate monthly tax summary for KMG and Fintopia companies"
+    }
+  ],
+  "excludedTools": [],
+  "keywords": [
+    "tax",
+    "indonesia",
+    "kmg",
+    "fintopia",
+    "finance",
+    "accounting",
+    "excel"
+  ]
+}

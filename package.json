@@ -1,0 +1,56 @@
+{
+  "name": "@kunkunxie/mcp-indonesia-tax-summary",
+  "version": "1.0.0",
+  "description": "MCP Server for generating Indonesia tax summary reports for KMG and Fintopia companies",
+  "main": "index.js",
+  "bin": {
+    "mcp-indonesia-tax-summary": "./index.js"
+  },
+  "type": "module",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "indonesia",
+    "tax",
+    "tax-summary",
+    "kmg",
+    "fintopia",
+    "excel",
+    "finance"
+  ],
+  "author": {
+    "name": "Kunkun Xie",
+    "email": "your-email@example.com"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/mcp-indonesia-tax-summary.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/mcp-indonesia-tax-summary/issues"
+  },
+  "homepage": "https://github.com/your-username/mcp-indonesia-tax-summary#readme",
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0",
+    "exceljs": "^4.4.0",
+    "zod": "^3.22.4"
+  },
+  "devDependencies": {},
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "files": [
+    "index.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
+}
