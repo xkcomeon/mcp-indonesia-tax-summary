@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "indonesia-tax-summary": {
+      "command": "node",
+      "args": ["/Users/kunkunxie/Downloads/印尼税务数据/mcp-tax-summary-server/index.js"],
+      "env": {
+        "NODE_ENV": "production"
+      },
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}

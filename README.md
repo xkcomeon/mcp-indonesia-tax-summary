@@ -30,9 +30,41 @@ npx @kunkunxie/mcp-indonesia-tax-summary
 
 ## 🔧 Configuration
 
-### Gemini CLI
+### Claude Code（本地项目开发配置）
 
-Add to your `gemini.json` or `~/.gemini/settings.json`:
+**方式 1：项目级别配置**（推荐）
+
+在项目根目录创建 `.claude/settings.json`：
+
+```json
+{
+  "mcpServers": {
+    "indonesia-tax-summary": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-tax-summary-server/index.js"]
+    }
+  }
+}
+```
+
+**方式 2：全局配置**
+
+在 `~/.claude/settings.json` 中添加：
+
+```json
+{
+  "mcpServers": {
+    "indonesia-tax-summary": {
+      "command": "node",
+      "args": ["/absolute/path/to/mcp-tax-summary-server/index.js"]
+    }
+  }
+}
+```
+
+### Claude Desktop
+
+Add to your `claude_desktop_config.json`:
 
 ```json
 {
@@ -45,9 +77,9 @@ Add to your `gemini.json` or `~/.gemini/settings.json`:
 }
 ```
 
-### Claude Desktop
+### Gemini CLI
 
-Add to your `claude_desktop_config.json`:
+Add to your `gemini.json` or `~/.gemini/settings.json`:
 
 ```json
 {
